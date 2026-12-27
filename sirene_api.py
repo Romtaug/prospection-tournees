@@ -31,6 +31,8 @@ from collections import Counter
 from common import (load_config, naf_type_map, effectif_groups, all_departements,
                     clean_siret, siren_of, naf_label, USER_AGENT, BASE_COLS)
 
+import naf25
+
 try:
     import requests
 except ImportError:
@@ -132,8 +134,13 @@ def main():
     a = ap.parse_args()
 
     cfg = load_config(a.config)
+    if requests is None:
+        sys.exit("Le module 'requests' est requis (pip install requests).")
+    cfg = naf25.choisir_codes(cfg, requests.Session(), API, USER_AGENT)
     deps = a.departements or (cfg.get("departements") or all_departements())
     rows = collect(cfg, deps, a.sleep)
+    if not a.departements:
+        naf25.proteger_base(rows, "data/base_tournees.csv")
     with open(a.out, "w", newline="", encoding="utf-8") as f:
         w = csv.DictWriter(f, fieldnames=BASE_COLS)
         w.writeheader()

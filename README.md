@@ -70,3 +70,11 @@ Les fiches ont le telephone et l'email cliquables. Les donnees sont dans le bloc
 | Bone | `#FAF9F5` / `#F1EFE7` | fonds clairs |
 
 Polices : Bricolage Grotesque (titres), Inter (texte), JetBrains Mono (donnees).
+
+## Passage a la NAF 2025 (janvier 2027)
+
+`config.yml` reste ecrit en anciens codes (NAF rev. 2). A chaque collecte, `naf25.py`
+demande a l'API quelle liste elle comprend et convertit les codes si besoin
+(table `naf2025.json`, source Insee). Rien a faire le jour de la bascule.
+Securite : si la collecte nationale ramene moins de la moitie de la base en place,
+le workflow s'arrete en erreur et l'ancienne base est conservee.
